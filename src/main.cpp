@@ -15,20 +15,24 @@
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-pros::MotorGroup leftMotors({-11, -12}, pros::MotorGearset::green);
-pros::MotorGroup rightMotors({19, 20}, pros::MotorGearset::green);
+pros::MotorGroup leftMotors({-11, -12}, pros::MotorGears::green);
+pros::MotorGroup rightMotors({19, 20}, pros::MotorGears::green);
 
-pros::Motor endAffector(0, pros::MotorGearset:green); //ADD CONNECTION NUMBER HERE
+pros::Motor endAffector(0, pros::MotorGears::red);		  // ADD CONNECTION NUMBER HERE
+pros::MotorGroup liftMotors({0, 0}, pros::MotorGears::red); // ADD CONNECTION NUMBERS HERE
 
-/**
- * Runs initialization code. This occurs as soon as the program is started.
- *
- * All other competition modes are blocked by initialize; it is recommended
- * to keep execution time for this mode under a few seconds.
- */
-void initialize() {
+	/**
+	 * Runs initialization code. This occurs as soon as the program is started.
+	 *
+	 * All other competition modes are blocked by initialize; it is recommended
+	 * to keep execution time for this mode under a few seconds.
+	 */
+	void initialize()
+{
 	pros::lcd::initialize();
 	pros::lcd::set_text(1, "42075D");
+
+	liftMotors.set_brake_mode_all(pros::MotorBrake::hold);
 }
 
 /**
@@ -60,7 +64,8 @@ void competition_initialize() {}
  * will be stopped. Re-enabling the robot will restart the task, not re-start it
  * from where it left off.
  */
-void autonomous() {
+void autonomous()
+{
 	autonomousControl();
 }
 
@@ -77,6 +82,7 @@ void autonomous() {
  * operator control task will be stopped. Re-enabling the robot will restart the
  * task, not resume it from where it left off.
  */
-void opcontrol() {
+void opcontrol()
+{
 	driverControl();
 }
