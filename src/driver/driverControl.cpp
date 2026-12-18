@@ -28,14 +28,19 @@ void driverControl()
 
 		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1))
 		{
-			liftMotors.move(100);
+			liftMotors.move(127);
 		}
-		else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1))
+		else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1) && liftMotors.get_position() > 0.0)
 		{
-			liftMotors.move(-100);
-		} else {
+			liftMotors.move(-127);
+		}
+		else
+		{
 			liftMotors.brake();
 		}
+
+		double targetPos = std::clamp(liftMotors.get_position() * 0.5, 0.0, 5.0);
+		endAffector.move_absolute(targetPos, 100);
 
 		// delay to save resources
 		pros::delay(20);

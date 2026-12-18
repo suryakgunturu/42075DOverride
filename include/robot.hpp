@@ -12,3 +12,4 @@ extern pros::MotorGroup rightMotors;
 
 extern pros::MotorGroup liftMotors;
 extern pros::Motor endAffector;
+extern pros::Motor scorer;

@@ -15,24 +15,29 @@
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-pros::MotorGroup leftMotors({-11, -12}, pros::MotorGears::green);
-pros::MotorGroup rightMotors({19, 20}, pros::MotorGears::green);
+pros::MotorGroup leftMotors({-11, -12}, pros::v5::MotorGears::green);
+pros::MotorGroup rightMotors({19, 20}, pros::v5::MotorGears::green);
 
-pros::Motor endAffector(0, pros::MotorGears::red);		  // ADD CONNECTION NUMBER HERE
-pros::MotorGroup liftMotors({0, 0}, pros::MotorGears::red); // ADD CONNECTION NUMBERS HERE
+pros::MotorGroup liftMotors({0, 0}, pros::v5::MotorGears::red, pros::v5::MotorUnits::rotations); // ADD CONNECTION NUMBERS HERE
+pros::Motor endAffector(0, pros::v5::MotorGears::red, pros::v5::MotorUnits::rotations);			 // ADD CONNECTION NUMBER HERE
+pros::Motor scorer(0, pros::v5::MotorGears::green, pros::v5::MotorUnits::rotations);			 // ADD CONNECTION NUMBER HERE
 
-	/**
-	 * Runs initialization code. This occurs as soon as the program is started.
-	 *
-	 * All other competition modes are blocked by initialize; it is recommended
-	 * to keep execution time for this mode under a few seconds.
-	 */
-	void initialize()
+/**
+ * Runs initialization code. This occurs as soon as the program is started.
+ *
+ * All other competition modes are blocked by initialize; it is recommended
+ * to keep execution time for this mode under a few seconds.
+ */
+void initialize()
 {
 	pros::lcd::initialize();
 	pros::lcd::set_text(1, "42075D");
 
 	liftMotors.set_brake_mode_all(pros::MotorBrake::hold);
+	endAffector.set_brake_mode(pros::MotorBrake::hold);
+
+	liftMotors.tare_position_all();
+	endAffector.tare_position();
 }
 
 /**
